@@ -1,0 +1,65 @@
+{
+  "name": "dsh-claude-model-picker",
+  "description": "Claude-style model selector for DeepSeek Harness (DSH) — model picker only, no theme",
+  "version": "0.24.0",
+  "type": "module",
+  "main": "lib/host/index.js",
+  "icon": "lib/claude-mark.svg",
+  "exports": {
+    ".": "./lib/host/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./locale/*": "./locale/*"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.2-rc.3"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  },
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "README.md",
+    "INSTALL.md",
+    "LICENSE",
+    "docs/NOTICE.md",
+    "docs/THIRD_PARTY_NOTICES.md"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "cordis",
+    "model-picker",
+    "claude"
+  ],
+  "license": "MIT",
+  "author": "Nwflower",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wjk260011/dsh-claude-model-picker.git"
+  },
+  "homepage": "https://github.com/Wjk260011/dsh-claude-model-picker#readme",
+  "bugs": {
+    "url": "https://github.com/Wjk260011/dsh-claude-model-picker/issues"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-client-ui-primitives": ">=0.2.2-rc.3",
+    "@deepseek-ai/schemastery": ">=3.18.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-client-ui-primitives": {
+      "optional": true
+    }
+  }
+}
