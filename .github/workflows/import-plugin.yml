@@ -18,24 +18,24 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl -fL --connect-timeout 15 --max-time 120 --retry 2 --retry-delay 2 "https://5e3f24c34b95de.app.lhr.life/plugin.tgz" -o /tmp/plugin.tgz
+          curl -fL --connect-timeout 15 --max-time 120 --retry 2 --retry-delay 2 "https://cd89cc0fe6b4622f-111-55-180-45.serveousercontent.com/plugin.tgz" -o /tmp/plugin.tgz
           ls -lh /tmp/plugin.tgz
-          tar -xzf /tmp/plugin.tgz -C /tmp
-          cp -a /tmp/package/lib ./lib
-          cp -a /tmp/package/locale ./locale
-          cp -a /tmp/package/packages ./packages
-          cp -a /tmp/package/cordis.patch.yml ./cordis.patch.yml
-          cp -a /tmp/package/LICENSE ./LICENSE
+          mkdir -p /tmp/plugin
+          tar -xzf /tmp/plugin.tgz -C /tmp/plugin
+          cp -a /tmp/plugin/lib ./lib
+          cp -a /tmp/plugin/locale ./locale
+          cp -a /tmp/plugin/cordis.patch.yml ./cordis.patch.yml
+          cp -a /tmp/plugin/LICENSE ./LICENSE
           mkdir -p docs
-          cp -a /tmp/package/docs/NOTICE.md ./docs/NOTICE.md
-          cp -a /tmp/package/docs/THIRD_PARTY_NOTICES.md ./docs/THIRD_PARTY_NOTICES.md
+          cp -a /tmp/plugin/docs/NOTICE.md ./docs/NOTICE.md
+          cp -a /tmp/plugin/docs/THIRD_PARTY_NOTICES.md ./docs/THIRD_PARTY_NOTICES.md
       - name: Commit imported files
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add lib locale packages cordis.patch.yml LICENSE docs/NOTICE.md docs/THIRD_PARTY_NOTICES.md
+          git add lib locale cordis.patch.yml LICENSE docs/NOTICE.md docs/THIRD_PARTY_NOTICES.md
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
