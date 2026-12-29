@@ -12,7 +12,7 @@
 从 GitHub 安装：
 
 ```powershell
-dsh plugin --profile desktop add "git+https://github.com/Wjk260011/dsh-claude-model-picker.git"
+dsh plugin --profile desktop add "git+https://github.com/YuSuisui1/dsh-claude-model-picker.git"
 ```
 
 或从 tgz 安装包安装（把路径换成实际路径）：

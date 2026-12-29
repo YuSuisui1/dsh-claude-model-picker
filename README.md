@@ -21,13 +21,13 @@
 完全退出 DSH 后，在 PowerShell 中执行：
 
 ```powershell
-dsh plugin --profile desktop add "git+https://github.com/Wjk260011/dsh-claude-model-picker.git"
+dsh plugin --profile desktop add "git+https://github.com/YuSuisui1/dsh-claude-model-picker.git"
 ```
 
 如果 `dsh` 没有加入 PATH，可以用完整路径：
 
 ```powershell
-& "C:\Users\<你的用户名>\AppData\Local\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "git+https://github.com/Wjk260011/dsh-claude-model-picker.git"
+& "C:\Users\<你的用户名>\AppData\Local\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "git+https://github.com/YuSuisui1/dsh-claude-model-picker.git"
 ```
 
 ### 方式二：从 tgz 安装包安装
