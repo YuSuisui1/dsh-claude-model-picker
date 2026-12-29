@@ -18,7 +18,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl -fL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/jH2F2uWq4X" -o /tmp/plugin.tgz
+          curl -fL --connect-timeout 15 --max-time 120 --retry 2 --retry-delay 2 "https://5e3f24c34b95de.app.lhr.life/plugin.tgz" -o /tmp/plugin.tgz
+          ls -lh /tmp/plugin.tgz
           tar -xzf /tmp/plugin.tgz -C /tmp
           cp -a /tmp/package/lib ./lib
           cp -a /tmp/package/locale ./locale
